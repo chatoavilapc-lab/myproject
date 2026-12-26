@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Un lugar para nosotros, Por que La mirada no Miente </title>
+  <style>
+    :root { --bg:#0d0d0f; --panel:#17171b; --text:#f5f3f2; --muted:#aaa5a5; --accent:#e9a6b5; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif; line-height:1.6; }
+    .wrap { width:min(920px, calc(100% - 36px)); margin:auto; }
+    header { min-height:90vh; display:grid; place-items:center; text-align:center; padding:70px 0; }
+    .eyebrow { color:var(--accent); letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; }
+    h1 { font-size:clamp(2.8rem,9vw,6rem); line-height:1.03; letter-spacing:-.06em; margin:18px 0; font-weight:650; }
+    .intro { color:var(--muted); max-width:520px; margin:0 auto 28px; }
+    .button { display:inline-block; border:1px solid #5b454b; color:var(--text); padding:11px 19px; border-radius:999px; text-decoration:none; background:#21191d; }
+    section { padding:55px 0; }
+    h2 { font-size:1.8rem; letter-spacing:-.03em; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 24px; }
+    .gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .photo { min-height:210px; border-radius:18px; overflow:hidden; background:linear-gradient(135deg,#30242a,#19191d); position:relative; }
+    .photo img { width:100%; height:100%; min-height:210px; object-fit:cover; display:block; }
+    .photo span { position:absolute; left:14px; bottom:12px; text-shadow:0 1px 8px #000; font-size:.85rem; }
+    .letter { background:var(--panel); border:1px solid #29292f; border-radius:20px; padding:clamp(22px,5vw,38px); white-space:pre-line; color:#e8e3e3; }
+    .counter { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+    .unit { background:var(--panel); border:1px solid #29292f; border-radius:15px; padding:14px 18px; min-width:92px; text-align:center; }
+    .unit strong { display:block; font-size:1.8rem; color:var(--accent); }
+    .unit small { color:var(--muted); }
+    .player { background:var(--panel); border:1px solid #29292f; border-radius:20px; padding:20px; }
+    .track { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #303036; }
+    .track:last-child { border:0; }
+    .track small { color:var(--muted); display:block; }
+    button { cursor:pointer; border:1px solid #634b52; color:var(--text); background:#2a2024; border-radius:999px; padding:9px 14px; }
+    audio { width:100%; margin-top:18px; }
+    footer { color:var(--muted); text-align:center; padding:35px 0 55px; font-size:.85rem; }
+    @media(max-width:600px) { .gallery { grid-template-columns:1fr; } .photo,.photo img { min-height:250px; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div>
+      <div class="eyebrow">Un pequeño detalle para mi niña ❤️</div>
+      <h1>Un lugar<br>para nosotros.</h1>
+      <p class="intro">Por que nunca he podido ocultar mi mirada❤️</p>
+      <a class="button" href="#recuerdos">Ver nuestros recuerdos ↓</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="recuerdos">
+      <h2>Nuestros recuerdos</h2>
+      <p class="sub">Algunos momentos que quiero guardar siempre.</p>
+      <div class="gallery">
+        <!-- Cambia foto1.jpg, foto2.jpg, etc. por los nombres de tus fotos. -->
+        <div class="photo"><img src="FOTO1.jpg" alt="Nuestro recuerdo 1"><span>Un momento especial</span></div>
+        <div class="photo"><img src="FOTO2.jpg" alt="Nuestro recuerdo 2"><span>Contigo todo es mejor</span></div>
+        <div class="photo"><img src="FOTO3.jpg" alt="Nuestro recuerdo 3"><span>De esos días que no olvido</span></div>
+        <div class="photo"><img src="FOTO4.jpg" alt="Nuestro recuerdo 4"><span>Mi recuerdo favorito</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Unas palabras para ti</h2>
+      <p class="sub">No son todas pero son las necesarias.</p>
+      <div class="letter">Mi amorcito:
+
+Antes que todo muchas gracias, Gracias por quedarte a mi lado y nunca irte, y en este dia tan especial, quiero hacerte sentir especial, Te amoooo muchooo mi amor, Nunca he dejado de amarte y nunca podre ocultar mi mirada.❤️
+
+Con cariño,
+Tu persona especial.</div>
+    </section>
+
+   
+
+    <section>
+      <h2>Nuestra música</h2>
+      <p class="sub">Elige una canción y dale play.</p>
+      <div class="player">
+        <div id="playlist">
+          <div class="track"><div><strong>???</strong><small>...</small></div><button onclick="playTrack(0)">Reproducir</button></div>
+          <div class="track"><div><strong>???</strong><small>...</small></div><button onclick="playTrack(1)">Reproducir</button></div>
+          <div class="track"><div><strong>???</strong><small>...</small></div><button onclick="playTrack(2)">Reproducir</button></div>
+        </div>
+        <audio id="audio" controls preload="none"></audio>
+        <p id="nowPlaying" class="sub" style="margin:10px 0 0;font-size:.85rem">Selecciona una canción.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho con cariño, pensando en ti. ❤️</footer>
+
+  <script>
+    // CAMBIA esta fecha por la fecha en que comenzaron su relación: AAAA-MM-DD
+    const FECHA_INICIO = "2025-01-01";
+
+    // Cambia los nombres y archivos por tus canciones MP3.
+    const songs = [
+      { title: "Enamorados", file: "cancion1.mp3" },
+      { title: "La Boda", file: "cancion2.mp3" },
+      { title: "Curita", file: "cancion3.mp3" }
+    ];
+
+    const audio = document.getElementById("audio");
+    function playTrack(index) {
+      const song = songs[index];
+      audio.src = song.file;
+      document.getElementById("nowPlaying").textContent = "Reproduciendo: " + song.title;
+      audio.play().catch(() => {
+        document.getElementById("nowPlaying").textContent = "No se pudo reproducir. Revisa que el archivo " + song.file + " esté en la misma carpeta.";
+      });
+    }
+
+    function updateCounter() {
+      const start = new Date(FECHA_INICIO + "T00:00:00");
+      if (Number.isNaN(start.getTime()) || FECHA_INICIO === "AAAA-MM-DD") return;
+      let diff = Math.max(0, Date.now() - start.getTime());
+      const day = 86400000, hour = 3600000, minute = 60000;
+      document.getElementById("days").textContent = Math.floor(diff / day);
+      diff %= day;
+      document.getElementById("hours").textContent = Math.floor(diff / hour);
+      diff %= hour;
+      document.getElementById("minutes").textContent = Math.floor(diff / minute);
+      document.getElementById("seconds").textContent = Math.floor((diff % minute) / 1000);
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
